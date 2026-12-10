@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#111111"/>
+  <circle cx="256" cy="232" r="132" fill="none" stroke="#e8a33d" stroke-width="28"/>
+  <g stroke="#e8a33d" stroke-width="18" stroke-linecap="round">
+    <path d="M256 100l46 118M388 232l-118 46M256 364l-46-118M124 232l118-46"/>
+  </g>
+  <text x="256" y="452" font-family="Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#f2f2f2" text-anchor="middle">X-T4</text>
+</svg>
