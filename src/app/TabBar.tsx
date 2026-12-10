@@ -25,11 +25,14 @@ export function TabBar({ active }: { active: SectionId }) {
               <a
                 href={`#/${t.id}`}
                 aria-current={on ? 'page' : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
-                  on ? 'text-accent' : 'text-muted'
+                className={`flex h-16 flex-col items-center justify-center gap-0.5 text-xs ${
+                  on ? 'font-semibold text-accent' : 'font-medium text-muted'
                 }`}
               >
-                <Icon name={t.icon} strokeWidth={on ? 2.2 : 1.8} />
+                {/* Active state is not colour-only: a pill behind the icon marks it (matters in the red night theme). */}
+                <span className={`flex h-7 w-12 items-center justify-center rounded-full ${on ? 'bg-surface-2 ring-1 ring-accent/50' : ''}`}>
+                  <Icon name={t.icon} strokeWidth={on ? 2.2 : 1.8} />
+                </span>
                 {t.label}
               </a>
             </li>
