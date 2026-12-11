@@ -5,6 +5,8 @@ import type { Units } from '../../lib/units';
 import { MANUAL_URL } from '../../content/settings';
 import { Card } from '../../components/Card';
 import { Segmented } from '../../components/Segmented';
+import { InstallPanel } from '../../app/InstallPanel';
+import { anchorId } from '../../app/router';
 
 export default function AppSettings() {
   const { theme, setTheme } = useTheme();
@@ -12,6 +14,10 @@ export default function AppSettings() {
   const [cleared, setCleared] = useState(false);
   return (
     <div className="space-y-3">
+      <Card id={anchorId('settings', 'install')} className="space-y-3">
+        <h2 className="font-semibold">Save as an app</h2>
+        <InstallPanel />
+      </Card>
       <Card className="space-y-2">
         <h2 className="font-semibold">Theme</h2>
         <Segmented<ThemeChoice>
@@ -64,7 +70,7 @@ export default function AppSettings() {
       </Card>
       <Card className="space-y-1 text-sm text-muted">
         <h2 className="font-semibold text-fg">About</h2>
-        <p>X-T4 Companion {__APP_VERSION__}. Works offline once loaded; add it to your Home Screen to install.</p>
+        <p>X-T4 Companion {__APP_VERSION__}. Works offline once loaded.</p>
         <p>
           Menu names follow{' '}
           <a href={MANUAL_URL} target="_blank" rel="noreferrer" className="underline">

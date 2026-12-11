@@ -168,3 +168,39 @@ test('Works offline after one visit', async ({ page, context }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Lenses' })).toBeVisible();
   await context.setOffline(false);
 });
+
+test.describe('Save as an app on iPhone', () => {
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+  });
+
+  test('banner shows Add to Home Screen steps and stays dismissed', async ({ page }) => {
+    await page.goto('./#/dof');
+    const banner = page.getByRole('complementary', { name: 'Install the app' });
+    await expect(banner).toBeVisible();
+    await banner.getByRole('button', { name: 'Show me how' }).click();
+    await expect(banner).toContainText('Add to Home Screen');
+    await banner.getByRole('button', { name: 'Dismiss install prompt' }).click();
+    await expect(banner).toBeHidden();
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: 'Depth of field' })).toBeVisible();
+    await expect(banner).toBeHidden();
+  });
+
+  test('Settings keeps the install steps after dismissing', async ({ page }) => {
+    await page.goto('./#/more');
+    await page.getByRole('link', { name: 'Save as an app' }).click();
+    await expect(page).toHaveURL(/#\/settings\/install$/);
+    await expect(page.locator('#settings-install')).toContainText('Add to Home Screen');
+  });
+
+  test('is hidden when already running from the Home Screen', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+    await page.goto('./#/reference');
+    await expect(page.getByRole('heading', { level: 1, name: 'Quick reference' })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: 'Install the app' })).toHaveCount(0);
+    await page.goto('./#/settings/install');
+    await expect(page.locator('#settings-install')).toContainText('Installed');
+  });
+});

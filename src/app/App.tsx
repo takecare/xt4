@@ -3,6 +3,7 @@ import { useRoute, type SectionId } from './router';
 import { useTheme } from './theme';
 import { TopBar } from './TopBar';
 import { TabBar } from './TabBar';
+import { InstallBanner } from './InstallBanner';
 import { Reference } from '../sections/reference/Reference';
 import { useLanding } from '../components/useLanding';
 
@@ -51,6 +52,7 @@ export function App() {
         </Suspense>
       </main>
       <TabBar active={route.section} />
+      {route.section !== 'settings' && <InstallBanner />}
       {searchOpen && (
         <Suspense fallback={null}>
           <SearchOverlay onClose={() => setSearchOpen(false)} />

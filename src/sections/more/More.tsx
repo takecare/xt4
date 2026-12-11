@@ -4,10 +4,11 @@ import { Icon, type IconName } from '../../components/Icon';
 const LINKS: { to: string; icon: IconName; title: string; sub: string }[] = [
   { to: href('composition'), icon: 'composition', title: 'Composition', sub: 'Verticals, layering, leading lines, light' },
   { to: href('lenses'), icon: 'lens', title: 'Lenses', sub: 'My lenses, name decoder, focal lengths, f-numbers' },
-  { to: href('settings'), icon: 'settings', title: 'Settings', sub: 'Theme, units, saved data' },
+  { to: href('settings'), icon: 'settings', title: 'Settings', sub: 'Install as an app, theme, units, saved data' },
 ];
 
 const QUICK: { to: string; title: string }[] = [
+  { to: href('settings', 'install'), title: 'Save as an app' },
   { to: href('dof', 'zone'), title: 'Zone focus (7Artisans)' },
   { to: href('lenses', 'decoder'), title: 'Lens name decoder' },
   { to: href('lenses', 'focal'), title: 'Focal length on APS-C' },
