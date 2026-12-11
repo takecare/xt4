@@ -53,7 +53,7 @@ images later.
 ## Deploy
 
 `.github/workflows/deploy.yml` runs type-check, unit and e2e tests, builds, and deploys `dist/` to GitHub Pages on
-every push to `main`. One-time setup: repository **Settings → Pages → Source: GitHub Actions**. Pages serves over
+every push to the repository's default branch. One-time setup: repository **Settings → Pages → Source: GitHub Actions**. Pages serves over
 HTTPS, which PWA install needs.
 
 ## Sources
